@@ -1,0 +1,1 @@
+Automatyczna kompilacja APK przez GitHub Actions. Pobierz artefakt DlugoscDniaLodz-APK po zakonczeniu.
