@@ -1,0 +1,5 @@
+package pl.dzien.lodz;
+import android.app.Activity; import android.os.Bundle; import android.content.Intent; import android.appwidget.AppWidgetManager; import android.content.ComponentName; import android.widget.*;
+public class Main extends Activity {
+ public void onCreate(Bundle b){super.onCreate(b); LinearLayout l=new LinearLayout(this);l.setPadding(40,60,40,40);l.setOrientation(1);TextView t=new TextView(this);t.setText("Długość dnia – Łódź\n\n"+Widget.fmt(Widget.duration(java.time.LocalDate.now(Widget.Z)))+"\n\nDodaj widget z ekranu głównego. Działa offline.");t.setTextSize(20);l.addView(t);Button btn=new Button(this);btn.setText("Dodaj widget");btn.setOnClickListener(v->{AppWidgetManager m=AppWidgetManager.getInstance(this);if(android.os.Build.VERSION.SDK_INT>=26&&m.isRequestPinAppWidgetSupported())m.requestPinAppWidget(new ComponentName(this,Widget.class),null,null);else Toast.makeText(this,"Przytrzymaj ekran główny i wybierz Widgety.",0).show();});l.addView(btn);setContentView(l);}
+}
