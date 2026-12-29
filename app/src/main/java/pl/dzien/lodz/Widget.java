@@ -38,7 +38,8 @@ public class Widget extends AppWidgetProvider {
   for(int id:ids){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);
    v.setTextViewText(R.id.date,d.format(DateTimeFormatter.ofPattern("d MMMM yyyy",new Locale("pl"))));
    v.setTextViewText(R.id.longer,fmt(today-min));v.setTextViewText(R.id.shorter,fmt(max-today));
-   v.setTextViewText(R.id.extra,"Dziś "+fmt(today)+"  •  "+(delta>=0?"przybyło ":"ubyło ")+fmt(Math.abs(delta)));
+   v.setTextViewText(R.id.current,"Długość dnia: "+fmt(today));
+   v.setTextViewText(R.id.extra,(delta>=0?"przybyło ":"ubyło ")+fmt(Math.abs(delta)));
    m.updateAppWidget(id,v);
   }
  }
