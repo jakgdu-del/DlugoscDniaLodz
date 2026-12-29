@@ -2,16 +2,33 @@ package pl.dzien.lodz;
 import android.appwidget.*; import android.content.*; import android.widget.RemoteViews; import java.time.*; import java.time.format.DateTimeFormatter; import java.util.Locale;
 public class Widget extends AppWidgetProvider {
  static final ZoneId Z=ZoneId.of("Europe/Warsaw");
- static int duration(LocalDate d) {
-  double jd=d.toEpochDay()+2440587.5+.5, t=(jd-2451545)/36525;
-  double L=(280.46646+t*(36000.76983+t*.0003032))%360;
-  double M=357.52911+t*(35999.05029-.0001537*t);
-  double C=Math.sin(Math.toRadians(M))*(1.914602-t*(.004817+.000014*t))+Math.sin(Math.toRadians(2*M))*(.019993-.000101*t)+Math.sin(Math.toRadians(3*M))*.000289;
-  double om=125.04-1934.136*t, lam=L+C-.00569-.00478*Math.sin(Math.toRadians(om));
-  double eps=23+(26+(21.448-t*(46.815+t*(.00059-t*.001813)))/60)/60+.00256*Math.cos(Math.toRadians(om));
-  double dec=Math.asin(Math.sin(Math.toRadians(eps))*Math.sin(Math.toRadians(lam))), lat=Math.toRadians(51.7592);
-  double h=Math.acos(Math.cos(Math.toRadians(90.833))/(Math.cos(lat)*Math.cos(dec))-Math.tan(lat)*Math.tan(dec));
-  return (int)Math.round(Math.toDegrees(h)*480);
+ static double rad(double x){return Math.toRadians(x);}
+ static double[] solar(double jd){
+  double t=(jd-2451545.0)/36525.0;
+  double l=(280.46646+t*(36000.76983+t*.0003032))%360;
+  double m=357.52911+t*(35999.05029-.0001537*t);
+  double e=.016708634-t*(.000042037+.0000001267*t);
+  double c=Math.sin(rad(m))*(1.914602-t*(.004817+.000014*t))+Math.sin(rad(2*m))*(.019993-.000101*t)+Math.sin(rad(3*m))*.000289;
+  double omega=125.04-1934.136*t;
+  double lambda=l+c-.00569-.00478*Math.sin(rad(omega));
+  double eps=23+(26+(21.448-t*(46.815+t*(.00059-t*.001813)))/60)/60+.00256*Math.cos(rad(omega));
+  double decl=Math.asin(Math.sin(rad(eps))*Math.sin(rad(lambda)));
+  double y=Math.pow(Math.tan(rad(eps)/2),2);
+  double eq=4*Math.toDegrees(y*Math.sin(2*rad(l))-2*e*Math.sin(rad(m))+4*e*y*Math.sin(rad(m))*Math.cos(2*rad(l))-.5*y*y*Math.sin(4*rad(l))-1.25*e*e*Math.sin(2*rad(m)));
+  return new double[]{decl,eq};
+ }
+ static double event(double jd,boolean rise){
+  double lat=rad(51.7592), lon=19.4560, minutes=rise?400:900;
+  for(int i=0;i<5;i++){
+   double[] s=solar(jd+minutes/1440);
+   double h=Math.acos(Math.cos(rad(90.833))/(Math.cos(lat)*Math.cos(s[0]))-Math.tan(lat)*Math.tan(s[0]));
+   minutes=720-4*lon-s[1]+(rise?-1:1)*4*Math.toDegrees(h);
+  }
+  return minutes;
+ }
+ static int duration(LocalDate d){
+  double jd=d.toEpochDay()+2440587.5;
+  return (int)(Math.round(event(jd,false)*60)-Math.round(event(jd,true)*60));
  }
  static String fmt(int s){return String.format(Locale.ROOT,"%02d:%02d:%02d",s/3600,s%3600/60,s%60);}
  public static void update(Context c,int[] ids){
