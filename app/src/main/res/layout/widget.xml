@@ -1,5 +1,5 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="12dp" android:background="@drawable/widget_bg">
-<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="☀ ŁÓDŹ • DŁUGOŚĆ DNIA" android:textColor="#FFFFFF" android:textSize="14sp"/>
+<TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="☀ ŁÓDŹ • DŁUGOŚĆ DNIA · v1.2" android:textColor="#FFFFFF" android:textSize="14sp"/>
 <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#BFCAD6"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dłuższy od najkrótszego o" android:textColor="#D0D9E4"/>
 <TextView android:id="@+id/longer" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#80E5AA" android:textSize="25sp" android:fontFamily="monospace"/>
