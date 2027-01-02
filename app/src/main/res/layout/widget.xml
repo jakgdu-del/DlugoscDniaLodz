@@ -2,6 +2,9 @@
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="☀ ŁÓDŹ • DŁUGOŚĆ DNIA" android:textColor="#FFFFFF" android:textSize="14sp"/>
 <TextView android:id="@+id/date" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#BFCAD6"/>
 <TextView android:id="@+id/current" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="22sp" android:textStyle="bold"/>
+<TextView android:id="@+id/sunrise" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F4D58A" android:textSize="14sp"/>
+<TextView android:id="@+id/sunset" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#F4D58A" android:textSize="14sp"/>
+<TextView android:id="@+id/trend" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#80E5AA" android:textSize="14sp" android:textStyle="bold"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Dłuższy od najkrótszego o" android:textColor="#80E5AA"/>
 <TextView android:id="@+id/longer" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="#FFFFFF" android:textSize="25sp" android:fontFamily="monospace"/>
 <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Krótszy od najdłuższego o" android:textColor="#80E5AA"/>
