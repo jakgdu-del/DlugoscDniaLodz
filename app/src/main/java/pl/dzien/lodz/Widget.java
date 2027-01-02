@@ -30,16 +30,26 @@ public class Widget extends AppWidgetProvider {
   double jd=d.toEpochDay()+2440587.5;
   return (int)(Math.round(event(jd,false)*60)-Math.round(event(jd,true)*60));
  }
+ static String eventTime(LocalDate d,boolean rise){
+  double jd=d.toEpochDay()+2440587.5;
+  long seconds=Math.round(event(jd,rise)*60.0);
+  return LocalDate.ofEpochDay(d.toEpochDay()).atStartOfDay(ZoneOffset.UTC).toInstant()
+    .plusSeconds(seconds).atZone(Z).format(DateTimeFormatter.ofPattern("HH:mm"));
+ }
  static String fmt(int s){return String.format(Locale.ROOT,"%02d:%02d:%02d",s/3600,s%3600/60,s%60);}
  public static void update(Context c,int[] ids){
   LocalDate d=LocalDate.now(Z); int today=duration(d), min=Integer.MAX_VALUE,max=0;
   for(LocalDate p=d.withDayOfYear(1);p.getYear()==d.getYear();p=p.plusDays(1)){int v=duration(p);min=Math.min(min,v);max=Math.max(max,v);}
   int delta=today-duration(d.minusDays(1)); AppWidgetManager m=AppWidgetManager.getInstance(c);
+  String trend=delta>0?"↑ Dzień wydłuża się":delta<0?"↓ Dzień skraca się":"• Długość dnia bez zmian";
   for(int id:ids){RemoteViews v=new RemoteViews(c.getPackageName(),R.layout.widget);
    v.setTextViewText(R.id.date,d.format(DateTimeFormatter.ofPattern("d MMMM yyyy",new Locale("pl"))));
    v.setTextViewText(R.id.longer,fmt(today-min));v.setTextViewText(R.id.shorter,fmt(max-today));
    v.setTextViewText(R.id.current,"Długość dnia: "+fmt(today));
-   v.setTextViewText(R.id.extra,(delta>=0?"przybyło ":"ubyło ")+fmt(Math.abs(delta)));
+   v.setTextViewText(R.id.sunrise,"Wschód słońca: "+eventTime(d,true));
+   v.setTextViewText(R.id.sunset,"Zachód słońca: "+eventTime(d,false));
+   v.setTextViewText(R.id.trend,trend);
+   v.setTextViewText(R.id.extra,(delta>0?"przybyło ":delta<0?"ubyło ":"bez zmian ")+fmt(Math.abs(delta))+" od wczoraj");
    m.updateAppWidget(id,v);
   }
  }
